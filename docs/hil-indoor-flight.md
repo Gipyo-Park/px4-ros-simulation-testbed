@@ -1,30 +1,49 @@
 # HIL and Indoor Flight Experiments
 
-<img src="../assets/images/hil-indoor-testbed.png" width="100%" alt="HIL and indoor flight testbed">
+<img src="../assets/images/thesis-indoor-flight-test.png" width="100%" alt="Indoor flight test and environment">
 
 ## Experimental Setup
 
-- PX4/Pixhawk-based flight hardware
-- Ground-control station and telemetry monitoring
-- Thrust-measurement system
-- Motion-capture-based indoor positioning
-- Indoor flight-test area
+The SILS results were validated on a scaled-down vehicle with the same motor
+arrangement as the Octo-H.
 
-## Demonstration Scope
+| Item | Hardware / software |
+| --- | --- |
+| Flight controller | Holybro Pixhawk 4 running the same modified PX4 |
+| Onboard computer | NVIDIA Jetson Xavier NX |
+| Propulsion | X2212 KV980 motors, XRotor 20A ESCs, 9045 two-blade propellers, 4S2P battery |
+| Failure injection | Arduino Mega 2560 + solid-state relay cutting the PWM of the selected motors |
+| Positioning | OptiTrack motion capture |
+| Ground station | Same ROS / MAVLink / MATLAB-Simulink / QGroundControl setup as the SILS |
+| Other | Industrial fan for wind, thrust-measurement setup |
 
-This documentation records the experimental setup and representative flight
-demonstrations. Quantitative performance results are kept separate from this
-overview.
+## Results
+
+The vehicle hovered at 1 m while motors 1 & 5 (outer) or motors 7 & 8 (inner)
+were failed, with wind from the fan.
+
+| Failure | FCM<sub>min</sub> | *e<sub>max</sub>* |
+| --- | --- | --- |
+| Outer motors 1 & 5 | 0.24 | 1.16 m |
+| Inner motors 7 & 8 | 0.87 | 0.23 m |
+
+As in the simulation, the outer-motor failure leaves far less controllability
+margin and a larger tracking error than the inner-motor failure.
 
 ## Demo Media
 
-Short GIF previews can be placed in:
+| GIF | Content |
+| --- | --- |
+| [`indoor-flight-demo_1_8_fault.gif`](../assets/demos/indoor-flight-demo_1_8_fault.gif) | Indoor flight with motors 1 & 8 failed |
+| [`indoor-flight-demo_3_8fault.gif`](../assets/demos/indoor-flight-demo_3_8fault.gif) | Indoor flight with motors 3 & 8 failed |
+| [`hil-setup-demo.gif`](../assets/demos/hil-setup-demo.gif) | HIL test setup |
 
-```text
-assets/demos/
-├── hil-setup-demo.gif
-└── indoor-flight-demo.gif
-```
+## Related Configuration in This Repository
 
-Full-length videos should be linked from the README rather than committed
-directly into the Git history.
+| File | Purpose |
+| --- | --- |
+| `PX4-Autopilot/ROMFS/px4fmu_common/init.d/airframes/1003_octocopter3_h.hil` | HIL airframe (`SYS_HITL 1`) |
+| `PX4-Autopilot/ROMFS/px4fmu_common/init.d/airframes/8002_octocopter3_h_real_flight` | Real-flight airframe for the Octo-H layout |
+| `.../sitl_gazebo-classic/models/octocopter3_hitl/`, `worlds/hitl_octocopter3.world` | Gazebo model and world for HIL |
+| `PX4-Autopilot/boards/px4/fmu-v5/` | Pixhawk 4 board configuration |
+| `gp_matlab/data_collection_HILS.slx`, `gp_matlab/katech_automation_HILS.m` | Simulink model and automation script variant for HIL |
