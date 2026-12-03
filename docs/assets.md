@@ -24,13 +24,13 @@ The figures prefixed with `thesis-` are taken from the master's thesis.
 | `assets/images/thesis-gpr-gt-comparison.png` | Ground truth vs GPR SPE (Fig. 18) | README, `docs/performance-evaluation.md` |
 | `assets/images/thesis-gpr-rmse-mae.png` | RMSE/MAE over iterations (Fig. 19) | README, `docs/performance-evaluation.md` |
 | `assets/images/thesis-gpr-sampling-evolution.png` | Predictive mean, σ, and selected scenarios over iterations (Fig. 20) | README, `docs/performance-evaluation.md` |
-| `assets/images/thesis-indoor-flight-test.png` | Indoor flight test and environment (Fig. 21) | README, `docs/hil-indoor-flight.md` |
+| `assets/images/hil-indoor-testbed.png` | HIL and indoor flight testbed | README, `docs/hil-indoor-flight.md` |
 | `assets/images/attainable-control-set.png` | ACS in fault and normal state | README, `docs/performance-evaluation.md` |
 
 Older figures that are no longer referenced (`sils-architecture.png`,
 `motor-fault-injection.png`, `wind-disturbance-injection.png`,
 `wind-aerodynamic-model.png`, `safety-envelope-*.png`,
-`active-sampling-*.png`, `hil-indoor-testbed.png`) are kept in
+`active-sampling-*.png`) are kept in
 `assets/images/` for reference.
 
 ## Demo GIFs

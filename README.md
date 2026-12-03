@@ -352,7 +352,7 @@ of how a fault changes the attainable control set (ACS). The scripts are in
 ## HIL & Indoor Flight Experiments
 
 <p align="center">
-  <img src="./assets/images/thesis-indoor-flight-test.png" width="100%" alt="Indoor flight test and environment">
+  <img src="./assets/images/hil-indoor-testbed.png" width="100%" alt="HIL and indoor flight testbed">
 </p>
 
 The simulation trend was validated with a scaled-down vehicle that has the same

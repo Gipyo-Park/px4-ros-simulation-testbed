@@ -1,6 +1,6 @@
 # HIL and Indoor Flight Experiments
 
-<img src="../assets/images/thesis-indoor-flight-test.png" width="100%" alt="Indoor flight test and environment">
+<img src="../assets/images/hil-indoor-testbed.png" width="100%" alt="HIL and indoor flight testbed">
 
 ## Experimental Setup
 
