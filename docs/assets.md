@@ -1,43 +1,46 @@
 # Asset Map
 
-## Static Images
+## Figures Used in the Documentation
 
-| Original file | Repository path | README use |
+The figures prefixed with `thesis-` are taken from the master's thesis.
+
+| Repository path | Content | Used in |
 | --- | --- | --- |
-| `그림12.png` | `assets/images/sils-architecture.png` | Main SILS architecture |
-| `그림13.png` | `assets/images/integrated-sils-environment.png` | Integrated runtime environment |
-| `그림1.png` | `assets/images/motor-fault-injection.png` | Motor-fault workflow |
-| `그림2.png` | `assets/images/wind-disturbance-injection.png` | Wind-injection workflow |
-| `그림4.png` | `assets/images/wind-aerodynamic-model.png` | Wind and rotor model |
-| `그림3.png` | `assets/images/control-authority-analysis.png` | ACS/control-authority comparison |
-| `그림5.png` | `assets/images/safety-envelope-nominal.png` | Nominal envelope |
-| `그림6.png` | `assets/images/safety-envelope-single-fault.png` | Single-fault envelope |
-| `그림7(1).png` | `assets/images/safety-envelope-double-fault-critical.png` | Critical double-fault envelope |
-| `그림8.png` | `assets/images/safety-envelope-double-fault-tolerant.png` | More tolerant double-fault configuration |
-| `그림15.png` | `assets/images/active-sampling-workflow.png` | Active-sampling workflow |
-| `그림16.png` | `assets/images/active-sampling-results.png` | Sampling comparison |
-| `그림14.png` | `assets/images/hil-indoor-testbed.png` | HIL and indoor-flight setup |
+| `assets/images/thesis-sils-architecture.png` | SILS architecture (thesis Fig. 6) | README, `docs/sils.md` |
+| `assets/images/integrated-sils-environment.png` | Integrated SILS runtime screenshot | README |
+| `assets/images/thesis-octo-h-motor-layout.png` | Octo-H motor numbering and rotation (Fig. 2a) | README, `docs/sils.md` |
+| `assets/images/thesis-octo-h-geometry.png` | Octo-H geometry *l*<sub>1</sub>, *l*<sub>2</sub>, *l*<sub>3</sub> (Fig. 2b) | — (spare) |
+| `assets/images/thesis-flight-control-structure.png` | Position controller → attitude controller → allocator with FTC (Fig. 3) | README, `docs/sils.md` |
+| `assets/images/thesis-motor-fault-injection.png` | Motor-failure injection path (Fig. 7a) | README, `docs/sils.md` |
+| `assets/images/thesis-wind-injection.png` | Wind injection path (Fig. 7b) | README, `docs/sils.md` |
+| `assets/images/thesis-wind-aerodynamic-model.png` | Wind model, wind directions, rotor forces and moments (Fig. 4) | README, `docs/sils.md` |
+| `assets/images/thesis-loc-attitude-saturation.png`, `thesis-loc-position-deviation.png` | Loss-of-control criterion (Fig. 5) | `docs/performance-evaluation.md` |
+| `assets/images/thesis-spe-concept.png` | SPE construction and analysis (Fig. 8) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-spe-nominal.png`, `thesis-slice-nominal.png` | SPE and slices, nominal (Figs. 10–11) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-spe-motor15-noftc.png`, `thesis-slice-motor15-noftc.png` | Motors 1 & 5 without FTC (Figs. 12–13) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-spe-motor15-ftc-pid.png`, `thesis-slice-motor15-ftc-pid.png` | Motors 1 & 5, PID with FTC (Figs. 14–15) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-spe-motor78.png`, `thesis-slice-motor78.png` | Motors 7 & 8 (Figs. 16–17) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-gpr-framework-overview.png` | GPR surrogate + UCB adaptive sampling framework (Fig. 9) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-gpr-gt-comparison.png` | Ground truth vs GPR SPE (Fig. 18) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-gpr-rmse-mae.png` | RMSE/MAE over iterations (Fig. 19) | README, `docs/performance-evaluation.md` |
+| `assets/images/thesis-gpr-sampling-evolution.png` | Predictive mean, σ, and selected scenarios over iterations (Fig. 20) | README, `docs/performance-evaluation.md` |
+| `assets/images/hil-indoor-testbed.png` | HIL and indoor flight testbed | README, `docs/hil-indoor-flight.md` |
+| `assets/images/attainable-control-set.png` | ACS in fault and normal state | README, `docs/performance-evaluation.md` |
 
-## GIF Filenames
+Older figures that are no longer referenced (`sils-architecture.png`,
+`motor-fault-injection.png`, `wind-disturbance-injection.png`,
+`wind-aerodynamic-model.png`, `safety-envelope-*.png`,
+`active-sampling-*.png`) are kept in
+`assets/images/` for reference.
 
-Use these names when the converted files are ready:
+## Demo GIFs
 
-```text
-assets/demos/
-├── sils-automation-demo.gif
-├── motor-fault-demo.gif
-├── wind-disturbance-demo.gif
-├── hil-setup-demo.gif
-└── indoor-flight-demo.gif
-```
-
-Recommended export settings:
-
-- 6–10 seconds per preview
-- 720p or smaller
-- 10–15 frames per second
-- Under 10 MB when possible
-
-The root README currently contains no links to missing GIF files. Add each GIF
-only after the final file exists so that the published page never shows a
-broken media element.
+| Repository path | Content | Used in |
+| --- | --- | --- |
+| `assets/demos/sils-automation-demo_1_3_5_fault.gif` | Automated SILS execution | README |
+| `assets/demos/sils-automation-demo.gif` | Earlier automated SILS recording | — |
+| `assets/demos/motor-fault-demo.gif` | Motor-fault injection with the Simulink scope | README |
+| `assets/demos/wind-disturbance-demo.gif` | Wind-disturbance injection | README |
+| `assets/demos/indoor-flight-demo_1_8_fault.gif` | Indoor flight, motors 1 & 8 failed | README, `docs/hil-indoor-flight.md` |
+| `assets/demos/indoor-flight-demo_3_8fault.gif` | Indoor flight, motors 3 & 8 failed | README, `docs/hil-indoor-flight.md` |
+| `assets/demos/hil-setup-demo.gif` | HIL test setup | README, `docs/hil-indoor-flight.md` |

@@ -1,0 +1,242 @@
+ObservationIteration,ScenarioIndex,WindX_mps,WindY_mps,SelectionReason
+0,1037,-9,5,Initial DoE
+0,236,10,-15,Initial DoE
+0,351,2,-12,Initial DoE
+0,431,0,-10,Initial DoE
+0,487,15,-9,Initial DoE
+0,127,-17,-17,Initial DoE
+0,65,3,-19,Initial DoE
+0,1613,-7,19,Initial DoE
+0,165,-20,-16,Initial DoE
+0,1014,9,4,Initial DoE
+0,394,4,-11,Initial DoE
+0,609,14,-6,Initial DoE
+0,1256,5,10,Initial DoE
+0,1574,-5,18,Initial DoE
+0,861,20,0,Initial DoE
+0,6,-15,-20,Initial DoE
+0,1643,-18,20,Initial DoE
+0,111,8,-18,Initial DoE
+0,757,-2,-2,Initial DoE
+0,1084,-3,6,Initial DoE
+0,1550,12,17,Initial DoE
+0,1325,-8,12,Initial DoE
+0,1141,13,7,Initial DoE
+0,806,6,-1,Initial DoE
+0,1409,-6,14,Initial DoE
+0,1440,-16,15,Initial DoE
+0,1486,-11,16,Initial DoE
+0,1229,19,9,Initial DoE
+0,266,-1,-14,Initial DoE
+0,664,-13,-4,Initial DoE
+0,913,-10,2,Initial DoE
+0,980,16,3,Initial DoE
+0,1362,-12,13,Initial DoE
+0,647,11,-5,Initial DoE
+0,1155,-14,8,Initial DoE
+0,736,18,-3,Initial DoE
+0,1293,1,11,Initial DoE
+0,494,-19,-8,Initial DoE
+0,899,17,1,Initial DoE
+0,304,-4,-13,Initial DoE
+0,561,7,-7,Initial DoE
+1,41,20,-20,FCM risk UCB
+1,82,20,-19,XYZ error UCB
+2,1681,20,20,FCM good UCB
+2,925,2,2,XYZ low error UCB
+3,1641,-20,20,FCM risk UCB
+3,1,-20,-20,XYZ error UCB
+4,903,-20,2,FCM good UCB
+4,630,-6,-5,XYZ low error UCB
+5,246,20,-15,FCM risk UCB
+5,1600,-20,19,XYZ error UCB
+6,1435,20,14,FCM good UCB
+6,719,1,-3,XYZ low error UCB
+7,1672,11,20,FCM risk UCB
+7,40,19,-20,XYZ error UCB
+8,1272,-20,11,FCM good UCB
+8,881,-1,1,XYZ low error UCB
+9,35,14,-20,FCM risk UCB
+9,42,-20,-19,XYZ error UCB
+10,336,-13,-12,FCM good UCB
+10,802,2,-1,XYZ low error UCB
+11,1677,16,20,FCM risk UCB
+11,1642,-19,20,XYZ error UCB
+12,55,-7,-19,FCM good UCB
+12,878,-4,1,XYZ low error UCB
+13,1666,5,20,FCM risk UCB
+13,1680,19,20,XYZ error UCB
+14,1346,13,12,FCM good UCB
+14,1007,2,4,XYZ low error UCB
+15,1646,-15,20,FCM risk UCB
+15,1640,20,19,XYZ error UCB
+16,492,20,-9,FCM good UCB
+16,677,0,-4,XYZ low error UCB
+17,1477,-20,16,FCM risk UCB
+17,83,-20,-18,XYZ error UCB
+18,329,-20,-12,FCM good UCB
+18,841,0,0,XYZ low error UCB
+19,121,18,-18,FCM risk UCB
+19,2,-19,-20,XYZ error UCB
+20,241,15,-15,FCM good UCB
+20,882,0,1,XYZ low error UCB
+21,1602,-18,19,FCM risk UCB
+21,1679,18,20,XYZ error UCB
+22,1498,1,16,FCM good UCB
+22,721,3,-3,XYZ low error UCB
+23,1597,18,18,FCM risk UCB
+23,1559,-20,18,XYZ error UCB
+24,173,-12,-16,FCM good UCB
+24,963,-1,3,XYZ low error UCB
+25,44,-18,-19,FCM risk UCB
+25,1601,-19,19,XYZ error UCB
+26,1471,15,15,FCM good UCB
+26,927,4,2,XYZ low error UCB
+27,1561,-18,18,FCM risk UCB
+27,43,-19,-19,XYZ error UCB
+28,250,-17,-14,FCM good UCB
+28,800,0,-1,XYZ low error UCB
+29,4,-17,-20,FCM risk UCB
+29,3,-18,-20,XYZ error UCB
+30,812,12,-1,FCM good UCB
+30,675,-2,-4,XYZ low error UCB
+31,698,-20,-3,FCM risk UCB
+31,1599,20,18,XYZ error UCB
+32,400,10,-11,FCM good UCB
+32,842,1,0,XYZ low error UCB
+33,1558,20,17,FCM risk UCB
+33,1639,19,19,XYZ error UCB
+34,826,-15,0,FCM good UCB
+34,839,-2,0,XYZ low error UCB
+35,19,-2,-20,FCM risk UCB
+35,39,18,-20,XYZ error UCB
+36,990,-15,4,FCM good UCB
+36,843,2,0,XYZ low error UCB
+37,464,-8,-9,FCM risk UCB
+37,123,20,-18,XYZ error UCB
+38,499,-14,-8,FCM good UCB
+38,883,1,1,XYZ low error UCB
+39,1463,7,15,FCM risk UCB
+39,124,-20,-17,XYZ error UCB
+40,750,-9,-2,FCM good UCB
+40,801,1,-1,XYZ low error UCB
+41,1517,20,16,FCM risk UCB
+41,81,19,-19,XYZ error UCB
+42,158,14,-17,FCM good UCB
+42,1047,1,5,XYZ low error UCB
+43,84,-19,-18,FCM risk UCB
+43,1518,-20,17,XYZ error UCB
+44,1395,-20,14,FCM good UCB
+44,638,2,-5,XYZ low error UCB
+45,164,20,-17,FCM risk UCB
+45,1598,19,18,XYZ error UCB
+46,1661,0,20,FCM good UCB
+46,799,-1,-1,XYZ low error UCB
+47,1108,-20,7,FCM risk UCB
+47,1678,17,20,XYZ error UCB
+48,1107,20,6,FCM good UCB
+48,844,3,0,XYZ low error UCB
+49,1644,-17,20,FCM risk UCB
+49,1638,18,19,XYZ error UCB
+50,656,20,-5,FCM good UCB
+50,1051,5,5,XYZ low error UCB
+51,5,-16,-20,FCM risk UCB
+51,1560,-19,18,XYZ error UCB
+52,575,-20,-6,FCM good UCB
+52,921,-2,2,XYZ low error UCB
+53,1645,-16,20,FCM risk UCB
+53,38,17,-20,XYZ error UCB
+54,1205,-5,9,FCM good UCB
+54,796,-4,-1,XYZ low error UCB
+55,37,16,-20,FCM risk UCB
+55,80,18,-19,XYZ error UCB
+56,259,-8,-14,FCM good UCB
+56,924,1,2,XYZ low error UCB
+57,122,19,-18,FCM risk UCB
+57,1557,19,17,XYZ error UCB
+58,1260,9,10,FCM good UCB
+58,593,-2,-6,XYZ low error UCB
+59,205,20,-16,FCM risk UCB
+59,1637,17,19,XYZ error UCB
+60,11,-10,-20,FCM good UCB
+60,759,0,-2,XYZ low error UCB
+61,1650,-11,20,FCM risk UCB
+61,125,-19,-17,XYZ error UCB
+62,1372,-2,13,FCM good UCB
+62,763,4,-2,XYZ low error UCB
+63,28,7,-20,FCM risk UCB
+63,85,-18,-18,XYZ error UCB
+64,1026,-20,5,FCM good UCB
+64,923,0,2,XYZ low error UCB
+65,1676,15,20,FCM risk UCB
+65,163,19,-17,XYZ error UCB
+66,410,20,-11,FCM good UCB
+66,760,1,-2,XYZ low error UCB
+67,1603,-17,19,FCM risk UCB
+67,1519,-19,17,XYZ error UCB
+68,1271,20,10,FCM good UCB
+68,840,-1,0,XYZ low error UCB
+69,45,-17,-19,FCM risk UCB
+69,79,17,-19,XYZ error UCB
+70,16,-5,-20,FCM good UCB
+70,884,2,1,XYZ low error UCB
+71,1670,9,20,FCM risk UCB
+71,206,-20,-15,XYZ error UCB
+72,1200,-10,9,FCM good UCB
+72,758,-1,-2,XYZ low error UCB
+73,24,3,-20,FCM risk UCB
+73,1556,18,17,XYZ error UCB
+74,1276,-16,11,FCM good UCB
+74,964,0,3,XYZ low error UCB
+75,1657,-4,20,FCM risk UCB
+75,1476,20,15,XYZ error UCB
+76,468,-4,-9,FCM good UCB
+76,885,3,1,XYZ low error UCB
+77,231,5,-15,FCM risk UCB
+77,166,-19,-16,XYZ error UCB
+78,1267,16,10,FCM good UCB
+78,961,-3,3,XYZ low error UCB
+79,31,10,-20,FCM risk UCB
+79,1596,17,18,XYZ error UCB
+80,363,14,-12,FCM good UCB
+80,761,2,-2,XYZ low error UCB
+81,144,0,-17,FCM risk UCB
+81,162,18,-17,XYZ error UCB
+82,585,-10,-6,FCM good UCB
+82,798,-2,-1,XYZ low error UCB
+83,976,12,3,FCM risk UCB
+83,1520,-18,17,XYZ error UCB
+84,661,-16,-4,FCM good UCB
+84,965,1,3,XYZ low error UCB
+85,1419,4,14,FCM risk UCB
+85,86,-17,-18,XYZ error UCB
+86,180,-5,-16,FCM good UCB
+86,803,3,-1,XYZ low error UCB
+87,984,20,3,FCM risk UCB
+87,1516,19,16,XYZ error UCB
+88,1169,0,8,FCM good UCB
+88,922,-1,2,XYZ low error UCB
+89,1425,10,14,FCM risk UCB
+89,1436,-20,15,XYZ error UCB
+90,726,8,-3,FCM good UCB
+90,718,0,-3,XYZ low error UCB
+91,1674,13,20,FCM risk UCB
+91,36,15,-20,XYZ error UCB
+92,1136,8,7,FCM good UCB
+92,926,3,2,XYZ low error UCB
+93,516,3,-8,FCM risk UCB
+93,1604,-16,19,XYZ error UCB
+94,374,-16,-11,FCM good UCB
+94,880,-2,1,XYZ low error UCB
+95,8,-13,-20,FCM risk UCB
+95,126,-18,-17,XYZ error UCB
+96,774,15,-2,FCM good UCB
+96,720,2,-3,XYZ low error UCB
+97,356,7,-12,FCM risk UCB
+97,204,19,-16,XYZ error UCB
+98,891,9,1,FCM good UCB
+98,717,-1,-3,XYZ low error UCB
+99,380,-10,-11,FCM risk UCB
+99,120,17,-18,XYZ error UCB
+100,1103,16,6,FCM good UCB
+100,966,2,3,XYZ low error UCB
