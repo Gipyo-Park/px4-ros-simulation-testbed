@@ -1,33 +1,32 @@
-# Safety Performance Envelope and GPR-Based Efficient Testing
+# Safety Performance Envelope와 GPR 기반 효율적 테스트
 
-## Evaluation Metrics
+## 평가 지표 (Evaluation Metrics)
 
-Both metrics are computed in Simulink (`gp_matlab/data_collection.slx`) at
-Δt = 0.01 s with a moving-average window of N<sub>w</sub> = 50 samples (0.5 s),
-from the wind-injection step to the end of the scenario.
+두 지표 모두 Simulink(`gp_matlab/data_collection.slx`)에서 Δt = 0.01 s,
+moving-average window N<sub>w</sub> = 50 samples (0.5 s)로, 바람 주입 시점부터
+시나리오 끝까지 계산합니다.
 
 ### Tracking error
 
-*e(k) = ‖p<sub>r</sub>(k) − p(k)‖*, and *e<sub>max</sub>* is the maximum of its
-moving average. It measures **performance**.
+*e(k) = ‖p<sub>r</sub>(k) − p(k)‖* 이고, *e<sub>max</sub>* 는 그 moving average의
+최댓값입니다. **성능(performance)** 을 나타냅니다.
 
 ### Feasibly Controllable Metric (FCM)
 
-FCM follows van Beers et al. (ICRA 2024) and measures **controllability**:
+FCM은 van Beers et al. (ICRA 2024)을 따르며 **제어 가능성(controllability)** 을 나타냅니다.
 
-1. The rotational dynamics are written in incremental form with the measured
-   motor speeds as inputs, and a correction factor *M<sub>k</sub>* from the
-   correlation between measured and predicted responses.
-2. The model mismatch *e<sub>m</sub>* gives the input change needed to correct it,
-   *Δu<sub>c</sub> = (B<sub>Ω</sub>M<sub>k</sub>)<sup>−1</sup> e<sub>m</sub>*.
-3. The available margin *Δu<sub>max</sub>* is how far the motors can still speed
-   up or slow down within one motor time constant.
-4. **FCM(k) = 1** if the controllability matrix has full rank and
-   |*Δu<sub>c</sub>*| ≤ *Δu<sub>max</sub>*; otherwise 0.
+1. 회전 동역학을 측정 motor speed를 입력으로 하는 incremental form으로 쓰고, 측정
+   응답과 예측 응답의 상관관계로 correction factor *M<sub>k</sub>* 를 구합니다.
+2. Model mismatch *e<sub>m</sub>* 를 보정하는 데 필요한 입력 변화는
+   *Δu<sub>c</sub> = (B<sub>Ω</sub>M<sub>k</sub>)<sup>−1</sup> e<sub>m</sub>* 입니다.
+3. 사용 가능한 margin *Δu<sub>max</sub>* 는 motor time constant 한 번 안에 모터가 더
+   빨라지거나 느려질 수 있는 양입니다.
+4. Controllability matrix가 full rank이고 |*Δu<sub>c</sub>*| ≤ *Δu<sub>max</sub>* 이면
+   **FCM(k) = 1**, 아니면 0입니다.
 
-FCM<sub>min</sub> is the minimum of the moving average of FCM.
+FCM<sub>min</sub> 은 FCM moving average의 최솟값입니다.
 
-### Loss of control
+### Loss of control (LOC)
 
 <table>
   <tr>
@@ -36,156 +35,151 @@ FCM<sub>min</sub> is the minimum of the moving average of FCM.
   </tr>
 </table>
 
-A vehicle can keep a control margin and still be pushed away by the wind when
-attitude or velocity limits stop it from holding position. Therefore, if the
-position error exceeds δ<sub>e</sub> = 10 m at any time, the scenario is LOC and is
-recorded as FCM<sub>min</sub> = 0 and *e<sub>max</sub>* = 10 m.
+기체는 control margin이 남아 있어도, attitude나 velocity 제한 때문에 위치를 유지하지
+못하고 바람에 밀려날 수 있습니다. 그래서 position error가 한 번이라도
+δ<sub>e</sub> = 10 m를 넘으면 LOC로 판단하고 FCM<sub>min</sub> = 0,
+*e<sub>max</sub>* = 10 m로 기록합니다.
 
-## Safety Performance Envelope
+## Safety Performance Envelope (SPE)
 
 <img src="../assets/images/thesis-spe-concept.png" width="100%" alt="SPE construction and analysis">
 
-1. Define a grid of operating conditions. Here the mean wind
-   (*w̄<sub>x</sub>*, *w̄<sub>y</sub>*) ∈ [−20, 20] m/s, step 1 m/s → 1,681 scenarios.
-2. Run every scenario and record *e<sub>max</sub>* and FCM<sub>min</sub>.
-3. Interpolate both onto a finer grid and smooth them with a Gaussian filter.
-4. Draw the 3D envelope: **height = FCM<sub>min</sub> (safety)**, **color = *e<sub>max</sub>* (performance)**.
-5. Slice at an FCM<sub>min</sub> threshold τ to get the operable region, its area
-   ratio, and the *e<sub>max</sub>* distribution inside it.
+1. 운용 조건 grid를 정합니다. 여기서는 mean wind
+   (*w̄<sub>x</sub>*, *w̄<sub>y</sub>*) ∈ [−20, 20] m/s, 1 m/s 간격 → 1,681 시나리오입니다.
+2. 모든 시나리오를 실행하고 *e<sub>max</sub>* 와 FCM<sub>min</sub> 을 기록합니다.
+3. 두 값을 더 촘촘한 grid로 interpolation하고 Gaussian filter로 smoothing합니다.
+4. 3D envelope를 그립니다: **높이 = FCM<sub>min</sub> (안전성)**, **색 = *e<sub>max</sub>* (성능)**.
+5. FCM<sub>min</sub> threshold τ로 잘라 운용 가능 영역(operable region), 그 면적 비율,
+   영역 안의 *e<sub>max</sub>* 분포를 구합니다.
 
-One SPE is built for each fixed combination of hardware, controller, FTC, and failure.
+SPE는 hardware, controller, FTC, failure 조합 하나마다 하나씩 만듭니다.
 
-## SPE Results
+## SPE 결과 (SPE Results)
 
-Octo-H hovering at 20 m, turbulent wind (σ<sub>w</sub><sup>2</sup> = 5 m²/s²,
+Octo-H 20 m hover, turbulent wind (σ<sub>w</sub><sup>2</sup> = 5 m²/s²,
 *w<sub>max,i</sub>* = |*w̄<sub>i</sub>*| + 5 m/s). (a) PID, (b) MPC.
 
-### Nominal
+### Nominal (고장 없음)
 
 <img src="../assets/images/thesis-spe-nominal.png" width="100%" alt="SPE, nominal">
 <img src="../assets/images/thesis-slice-nominal.png" width="100%" alt="SPE slices, nominal">
 
-### Outer motors 1 & 5 failed (without FTC)
+### Outer motor 1 & 5 고장 (without FTC)
 
 <img src="../assets/images/thesis-spe-motor15-noftc.png" width="100%" alt="SPE, motors 1 and 5 failed without FTC">
 <img src="../assets/images/thesis-slice-motor15-noftc.png" width="100%" alt="SPE slices, motors 1 and 5 failed without FTC">
 
-### Outer motors 1 & 5 failed, PID with FTC
+### Outer motor 1 & 5 고장, PID with FTC
 
 <img src="../assets/images/thesis-spe-motor15-ftc-pid.png" width="55%" alt="SPE, motors 1 and 5 failed, PID with FTC">
 <img src="../assets/images/thesis-slice-motor15-ftc-pid.png" width="100%" alt="SPE slices, motors 1 and 5 failed, PID with FTC">
 
-### Inner motors 7 & 8 failed
+### Inner motor 7 & 8 고장
 
 <img src="../assets/images/thesis-spe-motor78.png" width="100%" alt="SPE, motors 7 and 8 failed">
 <img src="../assets/images/thesis-slice-motor78.png" width="100%" alt="SPE slices, motors 7 and 8 failed">
 
-### Summary
+### 요약 (Summary)
 
-| Case | Controller | LOC (of 1,681) | Area, FCM<sub>min</sub> ≥ 0.5 / 0.9 / 1.0 | Mean *e<sub>max</sub>*, FCM<sub>min</sub> ≥ 0.5 → 1.0 | Min *e<sub>max</sub>* |
+| Case | Controller | LOC (1,681개 중) | 영역, FCM<sub>min</sub> ≥ 0.5 / 0.9 / 1.0 | 평균 *e<sub>max</sub>*, FCM<sub>min</sub> ≥ 0.5 → 1.0 | 최소 *e<sub>max</sub>* |
 | --- | --- | --- | --- | --- | --- |
 | Nominal | PID | 41 (2.4%) | 97.4% / 90.3% / 64.5% | 1.93 → 1.48 m | 0.28 m |
 | Nominal | MPC | 40 (2.4%) | 98.0% / 95.1% / 72.8% | 3.47 → 2.98 m | 0.61 m |
-| Motors 1 & 5, without FTC | PID | 1,515 (90.1%) | 9.8% / 4.0% / 0.6% | 4.88 → 2.80 m | 2.03 m |
-| Motors 1 & 5, without FTC | MPC | 1,008 (60.0%) | 39.5% / 28.4% / 9.4% | 3.93 → 2.81 m | 2.22 m |
-| Motors 1 & 5, with FTC | PID | 1,293 (76.9%) | 21.0% / 10.4% / 1.7% | 2.90 → 1.01 m | 0.82 m |
-| Motors 7 & 8 | PID | 56 (3.3%) | 97.3% / 94.3% / 75.4% | 1.66 → 1.34 m | 0.25 m |
-| Motors 7 & 8 | MPC | 60 (3.6%) | 97.1% / 94.6% / 84.8% | 3.51 → 3.18 m | 1.30 m |
+| Motor 1 & 5, without FTC | PID | 1,515 (90.1%) | 9.8% / 4.0% / 0.6% | 4.88 → 2.80 m | 2.03 m |
+| Motor 1 & 5, without FTC | MPC | 1,008 (60.0%) | 39.5% / 28.4% / 9.4% | 3.93 → 2.81 m | 2.22 m |
+| Motor 1 & 5, with FTC | PID | 1,293 (76.9%) | 21.0% / 10.4% / 1.7% | 2.90 → 1.01 m | 0.82 m |
+| Motor 7 & 8 | PID | 56 (3.3%) | 97.3% / 94.3% / 75.4% | 1.66 → 1.34 m | 0.25 m |
+| Motor 7 & 8 | MPC | 60 (3.6%) | 97.1% / 94.6% / 84.8% | 3.51 → 3.18 m | 1.30 m |
 
-- **Nominal**: LOC only where both wind components are ≥ 16 m/s. The FCM
-  degrades mainly with crosswind (*w̄<sub>y</sub>*), because the long Octo-H frame
-  has less roll than pitch authority. MPC has a larger error everywhere, while
-  PID's FCM drops more under strong wind.
-- **Motors 1 & 5**: the safe region is roughly symmetric in *w̄<sub>y</sub>* but
-  biased in *w̄<sub>x</sub>*. MPC keeps flying over a wide range with wind from
-  behind; PID only in a narrow range with wind from the front.
-- **FTC (PID)**: 222 fewer LOC scenarios; the region grows mainly toward the
-  crosswind side, although FCM<sub>min</sub> at its edges is about 0.3.
-- **Motors 7 & 8**: close to nominal; LOC only where both components are ≥ 15 m/s.
-  Failures of outer motors are far more critical than failures of inner motors.
+- **Nominal**: 두 바람 성분이 모두 16 m/s 이상인 곳에서만 LOC가 발생합니다. Octo-H는
+  기체가 길어 roll 제어력이 pitch보다 작기 때문에 FCM은 주로 crosswind(*w̄<sub>y</sub>*)에서
+  떨어집니다. MPC는 모든 영역에서 error가 더 크고, PID는 강한 바람에서 FCM이 더 많이 떨어집니다.
+- **Motor 1 & 5**: 안전 영역이 *w̄<sub>y</sub>* 방향으로는 대체로 대칭이지만
+  *w̄<sub>x</sub>* 방향으로는 치우칩니다. MPC는 뒤에서 부는 바람에서 넓은 범위를 비행하고,
+  PID는 앞에서 부는 바람의 좁은 범위에서만 비행합니다.
+- **FTC (PID)**: LOC 시나리오가 222개 줄고, 영역이 주로 crosswind 쪽으로 넓어집니다.
+  다만 영역 가장자리의 FCM<sub>min</sub> 은 약 0.3입니다.
+- **Motor 7 & 8**: nominal과 비슷하며, 두 성분이 모두 15 m/s 이상인 곳에서만 LOC가
+  발생합니다. Outer motor 고장이 inner motor 고장보다 훨씬 치명적입니다.
 
-## GPR Surrogate and UCB Adaptive Sampling
+## GPR Surrogate와 UCB Adaptive Sampling
 
 <img src="../assets/images/thesis-gpr-framework-overview.png" width="100%" alt="GPR surrogate and UCB adaptive sampling framework">
 
 ### Surrogate model
 
-- Input: *c* = [*w̄<sub>x</sub>*, *w̄<sub>y</sub>*]. Hardware, controller, FTC, and
-  failure are fixed for each SPE and are not GP inputs.
-- **Two independent GPRs**, one for FCM<sub>min</sub> and one for *e<sub>max</sub>*,
-  *y(c) = h(c) + ε*, with *h ~ GP(m, k)* and Gaussian noise *ε* that absorbs
-  the run-to-run variation from turbulence.
-- **Kernel: Matérn 3/2 with ARD** (one length scale per wind component), which
-  handles the abrupt changes near LOC boundaries and the vehicle's asymmetry.
-  Constant mean.
-- **Warm start**: the mean, signal variance, length scales, and noise are
-  re-estimated by maximizing the marginal likelihood every time data are
-  added, starting from the previous estimates.
-- Prediction: posterior mean μ and standard deviation σ (without observation
-  noise); the FCM<sub>min</sub> prediction is clipped to [0, 1].
+- 입력: *c* = [*w̄<sub>x</sub>*, *w̄<sub>y</sub>*]. Hardware, controller, FTC, failure는 SPE마다
+  고정이므로 GP 입력이 아닙니다.
+- FCM<sub>min</sub> 과 *e<sub>max</sub>* 에 대해 각각 하나씩, **독립된 GPR 두 개**:
+  *y(c) = h(c) + ε*, *h ~ GP(m, k)*. Gaussian noise *ε* 가 turbulence로 인한 실행 간
+  편차를 흡수합니다.
+- **Kernel: Matérn 3/2 ARD** (바람 성분마다 length scale 하나). LOC 경계 근처의 급격한
+  변화와 기체의 비대칭성을 잘 다룹니다. Mean은 constant입니다.
+- **Warm start**: 데이터가 추가될 때마다 mean, signal variance, length scale, noise를
+  이전 추정값에서 시작해 marginal likelihood 최대화로 다시 추정합니다.
+- 예측: posterior mean μ와 standard deviation σ (observation noise 제외).
+  FCM<sub>min</sub> 예측값은 [0, 1]로 clip합니다.
 
 ### Adaptive sampling
 
-UCB acquisition *a(c) = μ(c) + κσ(c)* over the scenarios not yet simulated,
-with directions alternating by iteration:
+아직 시뮬레이션하지 않은 시나리오에 대해 UCB acquisition *a(c) = μ(c) + κσ(c)* 를
+계산하고, iteration마다 방향을 번갈아 바꿉니다.
 
 | Iteration *t* | FCM<sub>min</sub> GPR (*a<sub>F</sub>*) | *e<sub>max</sub>* GPR (*a<sub>e</sub>*) |
 | --- | --- | --- |
-| Odd (risk) | (1 − μ<sub>F</sub>) + κσ<sub>F</sub> | μ<sub>e</sub> + κσ<sub>e</sub> |
-| Even (safe) | μ<sub>F</sub> + κσ<sub>F</sub> | −μ<sub>e</sub> + κσ<sub>e</sub> |
+| 홀수 (risk) | (1 − μ<sub>F</sub>) + κσ<sub>F</sub> | μ<sub>e</sub> + κσ<sub>e</sub> |
+| 짝수 (safe) | μ<sub>F</sub> + κσ<sub>F</sub> | −μ<sub>e</sub> + κσ<sub>e</sub> |
 
-Each iteration takes the argmax of *a<sub>F</sub>*, then the argmax of
-*a<sub>e</sub>* excluding that scenario, so two new SILS runs are added per
-iteration (κ = 5 in the released results).
+Iteration마다 *a<sub>F</sub>* 의 argmax를 고르고, 그 시나리오를 뺀 나머지에서
+*a<sub>e</sub>* 의 argmax를 고릅니다. 그래서 iteration마다 SILS 실행이 두 개씩
+추가됩니다 (공개 결과는 κ = 5).
 
-### Procedure
+### 절차 (Procedure)
 
-1. 41 initial scenarios by Latin hypercube sampling.
-2. 100 adaptive iterations → 41 + 2·100 = **241 SILS runs (14.3% of 1,681)**.
-3. The final SPE is the GPR predictive mean over all 1,681 scenarios.
+1. Latin hypercube sampling으로 초기 시나리오 41개.
+2. Adaptive iteration 100회 → 41 + 2·100 = **SILS 241회 (1,681개의 14.3%)**.
+3. 최종 SPE는 1,681개 시나리오 전체에 대한 GPR predictive mean입니다.
 
-The exhaustive ground truth is used only for validation (RMSE and MAE over all
-scenarios), never for selecting samples or stopping. In the released script the
-outcome of each selected scenario is read from the exhaustive SILS campaign,
-so every run of the script can be checked against the full ground truth. See
-[`PX4_testbed/gp_surrogate/`](../PX4_testbed/gp_surrogate/).
+Exhaustive ground truth는 검증(전체 시나리오에 대한 RMSE, MAE)에만 쓰고, 샘플 선택이나
+종료 판단에는 쓰지 않습니다. 공개 스크립트는 선택된 시나리오의 결과를 exhaustive SILS
+campaign에서 읽어 오므로, 스크립트를 실행할 때마다 전체 ground truth와 비교할 수
+있습니다. [`PX4_testbed/gp_surrogate/`](../PX4_testbed/gp_surrogate/) 를 참고하세요.
 
-### Results
+### 결과 (Results)
 
 <img src="../assets/images/thesis-gpr-gt-comparison.png" width="100%" alt="Ground truth vs GPR SPE">
 
-SPE from the exhaustive ground truth (GT) and from the GPR at *t* = 0 (41 runs)
-and *t* = 100 (241 runs), PID/MPC × nominal/motors 1 & 5.
+Exhaustive ground truth(GT)로 만든 SPE와 *t* = 0 (41회), *t* = 100 (241회)의 GPR SPE
+비교, PID/MPC × nominal/motor 1 & 5.
 
 <img src="../assets/images/thesis-gpr-rmse-mae.png" width="100%" alt="GPR RMSE and MAE over iterations">
 
 <img src="../assets/images/thesis-gpr-sampling-evolution.png" width="100%" alt="GPR predictive mean, uncertainty, and selected scenarios over iterations">
 
-Predictive mean and uncertainty over the iterations for MPC with motors 1 & 5
-failed. Circles are scenarios selected by *a<sub>F</sub>* and triangles by
-*a<sub>e</sub>*; risk and safe picks alternate. By *t* = 49 the prediction already
-resembles the ground truth, and the maximum predictive σ drops from 2.13 m to
-0.64 m for *e<sub>max</sub>* and from 0.28 to 0.11 for FCM<sub>min</sub>.
+MPC, motor 1 & 5 고장 케이스에서 iteration에 따른 predictive mean과 uncertainty의
+변화입니다. 원은 *a<sub>F</sub>*, 삼각형은 *a<sub>e</sub>* 로 선택된 시나리오이며,
+risk와 safe 선택이 번갈아 나타납니다. *t* = 49에서 이미 예측이 ground truth와 비슷해지고,
+최대 predictive σ는 *e<sub>max</sub>* 가 2.13 m → 0.64 m, FCM<sub>min</sub> 이 0.28 → 0.11로
+줄어듭니다.
 
 | Case | RMSE *e<sub>max</sub>*, t = 0 → 100 | RMSE FCM<sub>min</sub>, t = 0 → 100 |
 | --- | --- | --- |
 | PID, nominal | 0.95 → 0.35 m | 0.17 → 0.09 |
 | MPC, nominal | 0.59 → 0.22 m | 0.14 → 0.06 |
-| PID, motors 1 & 5 | 1.06 → 0.94 m | 0.21 → 0.16 |
-| MPC, motors 1 & 5 | 1.48 → 1.14 m | 0.23 → 0.19 |
+| PID, motor 1 & 5 | 1.06 → 0.94 m | 0.21 → 0.16 |
+| MPC, motor 1 & 5 | 1.48 → 1.14 m | 0.23 → 0.19 |
 
-Final MAE: 0.11–0.54 m for *e<sub>max</sub>* and 0.02–0.08 for FCM<sub>min</sub>.
+최종 MAE: *e<sub>max</sub>* 0.11–0.54 m, FCM<sub>min</sub> 0.02–0.08.
 
-| Method | Simulations | Test time (≈ 2 min per scenario) |
+| Method | 시뮬레이션 횟수 | 테스트 시간 (시나리오당 약 2분) |
 | --- | --- | --- |
 | Exhaustive SILS | 1,681 | 3,362 min (56.0 h) |
 | GPR + UCB adaptive sampling | 241 | 482 min (8.0 h), **−85.7%** |
 
-## Attainable Control Set
+## Attainable Control Set (ACS)
 
 <img src="../assets/images/attainable-control-set.png" width="100%" alt="Comparison of ACS in fault and normal state">
 
-The available roll, pitch, yaw-moment, and thrust combinations are compared for
-nominal and faulty actuator configurations. The resulting hulls show how each
-fault changes the attainable control set. Scripts:
-`PX4_testbed/octocopter_matlab/octocopter_ACS/plot_ACS*.m`.
+정상 상태와 고장 상태의 actuator 구성에서 사용할 수 있는 roll, pitch, yaw moment,
+thrust 조합을 비교합니다. 결과 hull로 각 고장이 attainable control set을 어떻게 바꾸는지
+볼 수 있습니다. 스크립트: `PX4_testbed/octocopter_matlab/octocopter_ACS/plot_ACS*.m`.
